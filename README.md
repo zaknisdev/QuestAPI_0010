@@ -6,8 +6,11 @@ Aplikasi Android (Jetpack Compose) untuk menampilkan dan menambah **data siswa**
 
 - Menampilkan daftar siswa dari database (`GET bacaTeman.php`)
 - Menambah data siswa baru melalui form Entry (`POST insertTM.php`)
+- Melihat detail satu siswa dengan menekan item di daftar (`GET baca1teman.php?id=`)
+- Mengubah data siswa dari halaman Detail (`PUT editTM.php?id=`)
+- Menghapus data siswa dengan dialog konfirmasi (`DELETE deleteTM.php?id=`)
 - Status loading dan error saat memuat data
-- Navigasi Home ↔ Entry dengan Navigation Compose
+- Navigasi Home → Entry / Detail → Edit dengan Navigation Compose (argumen `idSiswa`)
 
 ## Screenshot
 
@@ -28,13 +31,17 @@ app/src/main/java/com/example/pertemuan11/
 ├── apiservice/      ServiceApiSiswa.kt     (endpoint Retrofit)
 ├── modeldata/       DataSiswa.kt           (model data)
 ├── repositori/      ContainerApp.kt, RepositoryDataSiswa.kt
-├── viewmodel/       HomeViewModel.kt, EntryViewModel.kt, provider/
-├── view/            HomeScreen.kt, EntrySiswaScreen.kt, AppBar.kt, route/, uicontroller/
+├── viewmodel/       Home/Entry/Detail/EditViewModel.kt, PenyediaViewModel.kt
+├── uicontroller/    PetaNavigasi.kt, route/ (DestinasiNavigasi, Home, Entry, Detail, Edit)
+├── view/            HalamanHome, HalamanEntry, HalamanDetail, HalamanEdit, SiswaTopAppBar
 └── MainActivity.kt
 php/
 ├── koneksi.php      koneksi ke database TIUMY
 ├── bacateman.php    menampilkan data teman (JSON)
 ├── insertTM.php     menambah data teman
+├── baca1teman.php   membaca satu data teman berdasarkan id
+├── editTM.php       mengubah data teman
+├── deleteTM.php     menghapus data teman
 └── tiumy.sql        struktur + data tabel teman
 ```
 
