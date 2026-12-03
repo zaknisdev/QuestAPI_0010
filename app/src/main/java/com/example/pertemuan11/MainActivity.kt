@@ -9,7 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.pertemuan11.ui.theme.Pertemuan11Theme
-import com.example.pertemuan11.view.uicontroller.DataSiswaApp
+import com.example.pertemuan11.uicontroller.DataSiswaApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
