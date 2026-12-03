@@ -1,4 +1,4 @@
-package com.example.pertemuan11.viewmodel.provider
+package com.example.pertemuan11.viewmodel
 
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.createSavedStateHandle
@@ -6,8 +6,6 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.pertemuan11.repositori.AplikasiDataSiswa
-import com.example.pertemuan11.viewmodel.EntryViewModel
-import com.example.pertemuan11.viewmodel.HomeViewModel
 
 
 fun CreationExtras.aplikasiDataSiswa():AplikasiDataSiswa = (
