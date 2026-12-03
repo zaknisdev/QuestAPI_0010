@@ -1,4 +1,4 @@
-package com.example.pertemuan11.view.uicontroller
+package com.example.pertemuan11.uicontroller
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -8,8 +8,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.pertemuan11.view.EntrySiswaScreen
 import com.example.pertemuan11.view.HomeScreen
-import com.example.pertemuan11.view.route.DestinasiEntry
-import com.example.pertemuan11.view.route.DestinasiHome
+import com.example.pertemuan11.uicontroller.route.DestinasiEntry
+import com.example.pertemuan11.uicontroller.route.DestinasiHome
 
 @Composable
 fun DataSiswaApp(navController: NavHostController =
