@@ -12,17 +12,51 @@ Aplikasi Android (Jetpack Compose) untuk menampilkan dan menambah **data siswa**
 - Status loading dan error saat memuat data
 - Navigasi Home → Entry / Detail → Edit dengan Navigation Compose (argumen `idSiswa`)
 
-## Screenshot
+## Screenshot & Hasil Pengujian
 
-| Halaman Data Siswa | Halaman Entry Siswa |
+Pengujian dilakukan pada emulator Pixel 8a dengan data uji **Fajar** yang ditambah, diedit, lalu dihapus, sehingga 5 data awal tetap utuh.
+
+### 1. Baca Data (Read)
+
+| Halaman Data Siswa | Detail Siswa |
 |:---:|:---:|
-| <img src="screenshots/1_data_siswa.png" width="260"> | <img src="screenshots/2_entry_siswa.png" width="260"> |
+| <img src="screenshots/01_home_baca.png" width="230"> | <img src="screenshots/05_detail.png" width="230"> |
 
-| Form Entry Terisi | Hasil Penambahan Data |
+Halaman utama menampilkan seluruh data dari `bacateman.php`. Item yang ditekan membuka halaman **Detail Siswa** yang mengambil satu data lewat `baca1teman.php?id=`.
+
+### 2. Tambah Data (Create)
+
+| Form Entry Kosong | Form Entry Terisi | Hasil Tambah |
+|:---:|:---:|:---:|
+| <img src="screenshots/02_entry_kosong.png" width="230"> | <img src="screenshots/03_entry_terisi.png" width="230"> | <img src="screenshots/04_hasil_tambah.png" width="230"> |
+
+Tombol **Submit** baru aktif setelah semua kolom terisi. Data **Fajar – Sleman – 081277778888** tersimpan (`POST insertTM.php`) dan langsung muncul di daftar.
+
+### 3. Edit Data (Update)
+
+| Form Edit (data lama) | Form Edit Diubah | Hasil Edit | Detail Setelah Edit |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/06_edit_awal.png" width="230"> | <img src="screenshots/07_edit_diubah.png" width="230"> | <img src="screenshots/08_hasil_edit.png" width="230"> | <img src="screenshots/09_detail_setelah_edit.png" width="230"> |
+
+Tombol pensil di halaman Detail membuka form Edit yang sudah terisi data lama. Data diubah menjadi **Fajar Nugroho – Bantul – 081299990000** (`PUT editTM.php?id=6`), lalu perubahan tampil di daftar dan di detail.
+
+### 4. Hapus Data (Delete)
+
+| Dialog Konfirmasi | Hasil Hapus |
 |:---:|:---:|
-| <img src="screenshots/3_entry_terisi.png" width="260"> | <img src="screenshots/4_hasil_tambah.png" width="260"> |
+| <img src="screenshots/10_konfirmasi_hapus.png" width="230"> | <img src="screenshots/11_hasil_hapus.png" width="230"> |
 
-Setelah menekan **Submit**, data **Eka – Gunungkidul – 081355554444** tersimpan ke database dan langsung muncul di halaman Data Siswa.
+Tombol **Hapus** memunculkan dialog konfirmasi. Setelah memilih **Ya**, data terhapus (`DELETE deleteTM.php?id=6`) dan hilang dari daftar.
+
+### Ringkasan Hasil Tes
+
+| Fitur | Request API | Status HTTP | Log Aplikasi | Hasil |
+|---|---|:---:|---|:---:|
+| Baca semua data | `GET bacateman.php` | 200 | – | ✅ |
+| Baca satu data | `GET baca1teman.php?id=6` | 200 | – | ✅ |
+| Tambah data | `POST insertTM.php` | 200 | `Sukses Tambah Data : OK` | ✅ |
+| Edit data | `PUT editTM.php?id=6` | 200 | `Update Sukses : OK` | ✅ |
+| Hapus data | `DELETE deleteTM.php?id=6` | 200 | `Sukses Hapus Data : OK` | ✅ |
 
 ## Struktur Project
 
