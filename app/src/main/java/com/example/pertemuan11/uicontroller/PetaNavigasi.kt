@@ -3,13 +3,17 @@ package com.example.pertemuan11.uicontroller
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.pertemuan11.view.EntrySiswaScreen
-import com.example.pertemuan11.view.HomeScreen
+import androidx.navigation.navArgument
+import com.example.pertemuan11.uicontroller.route.DestinasiDetail
 import com.example.pertemuan11.uicontroller.route.DestinasiEntry
 import com.example.pertemuan11.uicontroller.route.DestinasiHome
+import com.example.pertemuan11.view.DetailSiswaScreen
+import com.example.pertemuan11.view.EntrySiswaScreen
+import com.example.pertemuan11.view.HomeScreen
 
 @Composable
 fun DataSiswaApp(navController: NavHostController =
@@ -26,12 +30,24 @@ fun HostNavigasi(
         DestinasiHome.route, modifier = Modifier ){
         composable(DestinasiHome.route) {
             HomeScreen(navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
-
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/${it}")
+                }
             )
         }
         composable(DestinasiEntry.route){
             EntrySiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route) })
         }
-
+        composable(
+            DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = { },
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
     }
 }
